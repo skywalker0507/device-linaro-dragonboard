@@ -5,7 +5,7 @@ TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a
 TARGET_CPU_VARIANT := kryo385
 TARGET_CPU_ABI := arm64-v8a
-
+BOARD_AVB_ENABLE := true
 ifeq ($(TARGET_64BIT_ONLY), false)
   # Secondary Arch
   TARGET_2ND_ARCH := arm
@@ -49,6 +49,8 @@ else ifeq ($(TARGET_USES_BOOT_HDR_V3), true)
       BOARD_BOOTCONFIG += androidboot.load_modules_parallel=true
     endif
 endif
+BOARD_BOOTCONFIG += androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_ARGS += --base 0x0 --kernel_offset 0x0 --ramdisk_offset 0x0
 BOARD_MKBOOTIMG_ARGS += --pagesize 4096
